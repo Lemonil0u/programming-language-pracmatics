@@ -6,11 +6,13 @@ Dokumen ini mencatat hasil riset standar acuan, 5 keputusan desain utama, arsite
 
 ## 1. Riset Standar & Praktik Acuan
 
-| Code Smell | Definisi (Martin Fowler) | Indikator Kuantitatif (Clean Code / SonarQube) | Cara Pengukuran di Python (`ast`) |
-|---|---|---|---|
-| **Long Method** | Fungsi/method yang terlalu panjang sehingga sulit dipahami, diuji, dan dipelihara. | Umumnya `> 20–30` baris kode, atau memiliki parameter `> 4–5`. | `node.end_lineno - node.lineno + 1` pada `FunctionDef` / `AsyncFunctionDef`, serta `len(node.args.args)`. |
-| **Large Class** | Class yang menangani terlalu banyak tanggung jawab (*God Class*). | Umumnya `> 200` baris, `> 10` method, atau `> 8` atribut/field. | `ClassDef`: total baris, jumlah `FunctionDef` di dalam class, dan jumlah atribut (`self.<attr>` & class variable). |
-| **Duplicate Code** | Struktur atau potongan kode yang sama/serupa muncul di lebih dari satu tempat. | Blok berurutan minimal `>= 5` baris yang muncul `>= 2` kali. | Normalisasi baris/statement pada file target lalu deteksi jendela (*sliding window*) blok identik. |
+| Code Smell | Definisi (Fowler, 1999) | Acuan Tool & Nilai Default | Contoh Threshold di DSL | Cara Pengukuran di Python (`ast`) |
+|---|---|---|---|---|
+| **Long Method** *(ed. 2018: Long Function)* | Fungsi/method yang terlalu panjang sehingga sulit dipahami, diuji, dan dipelihara. | **SonarQube Python `S138`** (batas baris fungsi, tidak aktif di profil default) & **Pylint `R0913`** (*too-many-arguments*, default `5`). | `lines > 30` atau `params > 5` | `node.end_lineno - node.lineno + 1` pada `FunctionDef` / `AsyncFunctionDef`, serta `len(node.args.args)`. |
+| **Large Class** | Class yang menangani terlalu banyak tanggung jawab (*God Class*). | **Pylint `R0902`** (*too-many-instance-attributes*, default `7`) & **Pylint `R0904`** (*too-many-public-methods*, default `20`). | `lines > 200`, `methods > 10`, atau `attributes > 8` | `ClassDef`: total baris, jumlah `FunctionDef` di dalam class, dan jumlah atribut (`self.<attr>` & class variable). |
+| **Duplicate Code** | Struktur atau potongan kode yang sama/serupa muncul di lebih dari satu tempat. | **Pylint `R0801`** (*duplicate-code*, default `min-similarity-lines = 4`) & **PMD CPD** (*Copy/Paste Detector*). | `lines >= 5` dan `occurrences >= 2` | Normalisasi baris/statement pada file target lalu deteksi jendela (*sliding window*) blok identik. |
+
+> **Catatan tentang angka threshold:** Nilai pada kolom *"Contoh Threshold di DSL"* (`30`, `200`, `10`, `8`, `5`) adalah **pilihan contoh kelompok untuk proyek Python skala kecil–menengah**, bukan standar tunggal yang kaku. Justru karena setiap tim/proyek memiliki batas wajar yang berbeda dari nilai default tool, DSL ini dibuat agar pengguna bisa mengatur threshold-nya sendiri secara fleksibel.
 
 ---
 

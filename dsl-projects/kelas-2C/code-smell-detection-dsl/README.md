@@ -20,7 +20,7 @@
 ## 2. Latar Belakang dan Tujuan
 
 ### Latar Belakang
-Dalam pengembangan perangkat lunak, kode yang secara fungsional berjalan benar belum tentu mudah dibaca, dipelihara, atau dikembangkan lebih lanjut. Indikasi kelemahan struktur desain kode ini dikenal sebagai ***code smell*** (Martin Fowler, 1999). Tiga jenis *code smell* yang paling umum ditemukan pada proyek berbasis OOP adalah **Long Method**, **Large Class**, dan **Duplicate Code**.
+Dalam pengembangan perangkat lunak, kode yang secara fungsional berjalan benar belum tentu mudah dibaca, dipelihara, atau dikembangkan lebih lanjut. Indikasi kelemahan struktur desain kode ini dikenal sebagai ***code smell*** (Fowler, 1999). Tiga jenis *code smell* yang paling umum ditemukan pada proyek berbasis OOP adalah **Long Method**, **Large Class**, dan **Duplicate Code**.
 
 Pada praktik pengembangan sehari-hari, pemeriksaan *code smell* secara manual memakan waktu dan rentan tidak konsisten, sementara konfigurasi alat *static analysis* generik sering kali kaku atau terlalu kompleks untuk kebutuhan proyek skala kecil–menengah.
 
@@ -35,19 +35,25 @@ Mengembangkan sebuah **Domain-Specific Language (DSL)** deklaratif berbasis Pyth
 ## 3. Praktik atau Standar Acuan
 
 - **Nama Standar/Praktik:**
-  1. **Code Smells Catalog** — Martin Fowler (*Refactoring: Improving the Design of Existing Code*).
-  2. **Clean Code Principles** — Robert C. Martin (*Clean Code: A Handbook of Agile Software Craftsmanship*).
-  3. **Static Code Analysis Rulesets** — SonarQube (Python Rules: `S138`, `S1200`, `CPD`) & PMD.
+  1. **Code Smells Catalog** — Martin Fowler (*Refactoring: Improving the Design of Existing Code*, edisi ke-1, 1999). Istilah *Long Method*, *Large Class*, dan *Duplicate Code* merujuk langsung pada edisi 1999 (pada edisi ke-2 tahun 2018, *Long Method* diperbarui penamaannya menjadi *Long Function*).
+  2. **Clean Code Principles** — Robert C. Martin (*Clean Code: A Handbook of Agile Software Craftsmanship*, 2008).
+  3. **Python Static Analysis Rulesets:**
+     - **Pylint** (`R0913` *too-many-arguments*, default `5`; `R0902` *too-many-instance-attributes*, default `7`; `R0904` *too-many-public-methods*, default `20`; `R0801` *duplicate-code*, default `min-similarity-lines = 4`).
+     - **SonarQube Python** (`S138` — *Functions should not have too many lines of code*, tersedia namun tidak aktif secara default).
+     - **PMD CPD (Copy/Paste Detector)** — acuan konsep deteksi blok kode duplikat berurutan.
 - **Sumber Referensi:**
-  - Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code* (2nd ed.). Addison-Wesley.
+  - Fowler, M. (1999). *Refactoring: Improving the Design of Existing Code* (1st ed.). Addison-Wesley.
   - Martin, R. C. (2008). *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall.
-  - SonarSource. *SonarQube Python Static Code Analysis Rules*. https://rules.sonarsource.com/python/
+  - Pylint Documentation. *Refactor Messages (`R0801`, `R0902`, `R0904`, `R0913`)*. https://pylint.readthedocs.io/
+  - SonarSource. *SonarQube Python Rule S138*. https://rules.sonarsource.com/python/
+  - PMD Documentation. *Finding copied and pasted code (CPD)*. https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html
 - **Ketentuan yang Digunakan:**
-  - **Long Method:** Method/fungsi yang terlalu panjang (misal `lines > 30`) atau memiliki terlalu banyak parameter (`params > 5`).
-  - **Large Class:** Class yang memiliki terlalu banyak tanggung jawab, ditandai oleh jumlah baris (`lines > 200`), jumlah method (`methods > 10`), atau jumlah atribut (`attributes > 8`).
-  - **Duplicate Code:** Potongan blok kode berurutan yang muncul berulang pada lokasi berbeda (misal `lines >= 5` dan `occurrences >= 2`).
+  - **Long Method:** Diukur dari jumlah baris fungsi/method (`lines`) dan jumlah parameter (`params`), terinspirasi dari SonarQube `S138` dan Pylint `R0913`.
+  - **Large Class:** Diukur dari jumlah baris class (`lines`), jumlah method (`methods`), dan jumlah atribut (`attributes`), terinspirasi dari Pylint `R0902` & `R0904`.
+  - **Duplicate Code:** Diukur dari panjang minimal blok kode berurutan (`lines`) dan jumlah kemunculan (`occurrences`), terinspirasi dari Pylint `R0801` dan PMD CPD.
+  - **Catatan Angka Threshold:** Nilai seperti `lines > 30`, `lines > 200`, `methods > 10`, `attributes > 8`, dan `lines >= 5` pada contoh skrip merupakan **pilihan contoh kelompok untuk proyek Python skala kecil–menengah**. Karena setiap proyek memiliki batas wajar yang berbeda, nilai threshold tersebut sengaja tidak di-*hardcode* melainkan dibuat **dapat dikonfigurasi pengguna melalui DSL**.
 - **Alasan Pemilihan Acuan:**
-  Katalog Martin Fowler merupakan acuan fundamental di bidang rekayasa perangkat lunak untuk definisi *code smell*, sedangkan Clean Code dan SonarQube memberikan ambang batas metrik kuantitatif yang konkret serta dapat diukur secara otomatis menggunakan AST Python.
+  Katalog Fowler (1999) memberikan definisi konseptual *code smell* yang menjadi standar industri, sementara Pylint, SonarQube (`S138`), dan PMD CPD memberikan acuan metrik kuantitatif yang relevan untuk Python dan dapat dihitung secara langsung menggunakan modul standar `ast`.
 
 ---
 
@@ -144,8 +150,10 @@ Implementasi akan dibangun pada `main.py` menggunakan:
 
 ## 10. Referensi
 
-1. Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code* (2nd ed.). Addison-Wesley Professional.
+1. Fowler, M. (1999). *Refactoring: Improving the Design of Existing Code* (1st ed.). Addison-Wesley Professional.
 2. Martin, R. C. (2008). *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall.
-3. SonarSource. *SonarQube Python Static Code Analysis Rules*. https://rules.sonarsource.com/python/
-4. Lark Parser Documentation. https://lark-parser.readthedocs.io/
-5. Python Software Foundation. *`ast` — Abstract Syntax Trees*. https://docs.python.org/3/library/ast.html
+3. Pylint Documentation. *Refactor Messages (`R0801`, `R0902`, `R0904`, `R0913`)*. https://pylint.readthedocs.io/
+4. SonarSource. *SonarQube Python Rule S138*. https://rules.sonarsource.com/python/
+5. PMD Documentation. *Finding copied and pasted code (CPD)*. https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html
+6. Lark Parser Documentation. https://lark-parser.readthedocs.io/
+7. Python Software Foundation. *`ast` — Abstract Syntax Trees*. https://docs.python.org/3/library/ast.html
