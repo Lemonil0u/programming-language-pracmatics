@@ -1,0 +1,55 @@
+// ============================================================================
+// Code Smell Detection DSL (CSD) — Grammar Definition
+// Gaya Sintaks: Blok Deklaratif (Gaya A)
+// ============================================================================
+
+start: rule_def+
+
+// Definisi satu blok aturan deteksi
+rule_def: "rule" IDENT "{" property+ "}"
+
+// Properti di dalam blok rule (kelengkapan & duplikasi divalidasi di semantic analysis)
+?property: detect_prop
+         | target_prop
+         | when_prop
+         | severity_prop
+         | message_prop
+
+detect_prop:   "detect" SMELL_TYPE
+target_prop:   "on" TARGET_TYPE
+when_prop:     "when" condition
+severity_prop: "severity" SEVERITY_LEVEL
+message_prop:  "message" ESCAPED_STRING
+
+// Ekspresi kondisi dengan presedensi: () > comparison > and > or
+?condition: or_expr
+
+?or_expr: and_expr
+        | or_expr "or" and_expr     -> or_op
+
+?and_expr: atom_cond
+         | and_expr "and" atom_cond -> and_op
+
+?atom_cond: comparison
+          | "(" condition ")"
+
+comparison: METRIC COMP_OP NUMBER
+
+// Token domain
+SMELL_TYPE:     "LongMethod" | "LargeClass" | "DuplicateCode"
+TARGET_TYPE:    "method" | "class" | "block"
+METRIC:         "lines" | "params" | "methods" | "attributes" | "occurrences"
+SEVERITY_LEVEL: "info" | "warning" | "error"
+COMP_OP:        ">=" | "<=" | "==" | ">" | "<"
+
+// Token dasar
+IDENT:  /[a-zA-Z_][a-zA-Z0-9_]*/
+NUMBER: /[0-9]+/
+
+// Komentar satu baris (# ...)
+COMMENT: /#[^\n]*/
+
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
+%ignore COMMENT
