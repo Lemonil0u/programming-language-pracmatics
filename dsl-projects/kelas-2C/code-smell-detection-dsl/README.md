@@ -1,6 +1,6 @@
 # Code Smell Detection DSL
 
-> Proyek Domain-Specific Language (DSL) — Mata Kuliah **Programming Language Pragmatics (PLP)**  
+> Proyek Domain-Specific Language (DSL) - Mata Kuliah **Programming Language Pragmatics (PLP)**  
 > Status: **Pertemuan 1 (Inisiasi & Rancangan Awal)**
 
 ---
@@ -11,9 +11,9 @@
 - **Nama Kelompok:** Kelompok 7
 - **Anggota Kelompok:**
   - Lunaraya Zenithra Al Aulia Hudaya (`251524074`)
-  - Umarwa (`251524092`)
+  - Umarwa Muhammad Shellozanof Elt (`251524092`)
 - **Kelas:** 2C
-- **Topik DSL:** Code Smell Detection DSL — Mengidentifikasi indikasi *code smell* seperti *Long Method*, *Large Class*, dan *Duplicate Code*.
+- **Topik DSL:** Code Smell Detection DSL - Mengidentifikasi indikasi *code smell* seperti *Long Method*, *Large Class*, dan *Duplicate Code*.
 
 ---
 
@@ -35,12 +35,12 @@ Mengembangkan sebuah **Domain-Specific Language (DSL)** deklaratif berbasis Pyth
 ## 3. Praktik atau Standar Acuan
 
 - **Nama Standar/Praktik:**
-  1. **Code Smells Catalog** — Martin Fowler (*Refactoring: Improving the Design of Existing Code*, edisi ke-1, 1999). Istilah *Long Method*, *Large Class*, dan *Duplicate Code* merujuk langsung pada edisi 1999 (pada edisi ke-2 tahun 2018, *Long Method* diperbarui penamaannya menjadi *Long Function*).
-  2. **Clean Code Principles** — Robert C. Martin (*Clean Code: A Handbook of Agile Software Craftsmanship*, 2008).
+  1. **Code Smells Catalog** - Martin Fowler (*Refactoring: Improving the Design of Existing Code*, edisi ke-1, 1999). Istilah *Long Method*, *Large Class*, dan *Duplicate Code* merujuk langsung pada edisi 1999 (pada edisi ke-2 tahun 2018, *Long Method* diperbarui penamaannya menjadi *Long Function*).
+  2. **Clean Code Principles** - Robert C. Martin (*Clean Code: A Handbook of Agile Software Craftsmanship*, 2008).
   3. **Python Static Analysis Rulesets:**
      - **Pylint** (`R0913` *too-many-arguments*, default `5`; `R0902` *too-many-instance-attributes*, default `7`; `R0904` *too-many-public-methods*, default `20`; `R0801` *duplicate-code*, default `min-similarity-lines = 4`).
-     - **SonarQube Python** (`S138` — *Functions should not have too many lines of code*, tersedia namun tidak aktif secara default).
-     - **PMD CPD (Copy/Paste Detector)** — acuan konsep deteksi blok kode duplikat berurutan.
+     - **SonarQube Python** (`S138` - *Functions should not have too many lines of code*, tersedia namun tidak aktif secara default).
+     - **PMD CPD (Copy/Paste Detector)** - acuan konsep deteksi blok kode duplikat berurutan.
 - **Sumber Referensi:**
   - Fowler, M. (1999). *Refactoring: Improving the Design of Existing Code* (1st ed.). Addison-Wesley.
   - Martin, R. C. (2008). *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall.
@@ -108,7 +108,7 @@ rule duplicate_code_check {
 
 ## 6. Rules dan Semantic Analysis
 
-*(Rancangan awal — implementasi penuh dijadwalkan pada Pertemuan 2)*
+*(Rancangan awal - implementasi penuh dijadwalkan pada Pertemuan 2)*
 
 Aturan validasi semantik yang akan diterapkan pada hasil parsing DSL:
 1. **Kelengkapan properti wajib:** Setiap blok `rule` wajib memiliki tepat satu `detect`, `on`, `when`, dan `severity` (properti `message` bersifat opsional).
@@ -156,4 +156,4 @@ Implementasi akan dibangun pada `main.py` menggunakan:
 4. SonarSource. *SonarQube Python Rule S138*. https://rules.sonarsource.com/python/
 5. PMD Documentation. *Finding copied and pasted code (CPD)*. https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html
 6. Lark Parser Documentation. https://lark-parser.readthedocs.io/
-7. Python Software Foundation. *`ast` — Abstract Syntax Trees*. https://docs.python.org/3/library/ast.html
+7. Python Software Foundation. *`ast` - Abstract Syntax Trees*. https://docs.python.org/3/library/ast.html
