@@ -67,7 +67,7 @@ Mengembangkan sebuah **Domain-Specific Language (DSL)** deklaratif berbasis Pyth
   - Mendukung ekspresi kondisi dengan operator perbandingan (`>`, `>=`, `<`, `<=`, `==`) dan operator logika (`and`, `or`, serta pengelompokan tanda kurung).
   - Mendukung 3 level *severity*: `info`, `warning`, dan `error`.
 
-> Detail keputusan desain (Keputusan 1–5) dan contoh skrip valid/tidak valid didokumentasikan secara lengkap pada [docs/desain-dsl.md](docs/desain-dsl.md).
+> Detail keputusan desain (Keputusan 1–5) dan contoh skrip valid/tidak valid didokumentasikan secara lengkap pada [docs/rancangan-dsl.md](docs/rancangan-dsl.md).
 
 ---
 
